@@ -2,8 +2,14 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "pulsar-explorer",
   "compatibility_date": "2026-08-10",
+  "routes": [
+    {
+      "pattern": "explorer.pulsarchain.xyz",
+      "custom_domain": true,
+    },
+  ],
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
-  }
+    "not_found_handling": "single-page-application",
+  },
 }
