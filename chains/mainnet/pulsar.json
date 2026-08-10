@@ -26,7 +26,6 @@
   "addr_prefix": "pulsar",
   "logo": "https://explorer.pulsarchain.xyz/logos/pulsar-logo.svg",
   "theme_color": "#161723",
-  "features": ["ibc-transfer"],
   "keplr_features": ["ibc-transfer"],
   "assets": [
     {
