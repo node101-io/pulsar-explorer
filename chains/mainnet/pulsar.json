@@ -1,7 +1,7 @@
 {
   "chain_name": "pulsar",
   "registry_name": "pulsar",
-  "network_type": "mainnet",
+  "network_type": "testnet",
   "api": [
     {
       "provider": "node101",
@@ -31,9 +31,9 @@
   "assets": [
     {
       "base": "pmina",
-      "symbol": "MINA",
+      "symbol": "pMINA",
       "exponent": "9",
-      "coingecko_id": "mina-protocol",
+      "coingecko_id": "",
       "logo": "https://explorer.pulsarchain.xyz/logos/pulsar.svg"
     }
   ]
