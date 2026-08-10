@@ -1,0 +1,40 @@
+{
+  "chain_name": "pulsar",
+  "registry_name": "pulsar",
+  "network_type": "mainnet",
+  "api": [
+    {
+      "provider": "node101",
+      "address": "https://rest.pulsarchain.xyz"
+    }
+  ],
+  "rpc": [
+    {
+      "provider": "node101",
+      "address": "https://rpc.pulsarchain.xyz"
+    }
+  ],
+  "grpc": [
+    {
+      "provider": "node101",
+      "address": "https://grpc.pulsarchain.xyz"
+    }
+  ],
+  "sdk_version": "0.53.6",
+  "coin_type": "118",
+  "min_tx_fee": "100",
+  "addr_prefix": "pulsar",
+  "logo": "https://explorer.pulsarchain.xyz/logos/pulsar.svg",
+  "theme_color": "#161723",
+  "features": ["ibc-transfer"],
+  "keplr_features": ["ibc-transfer"],
+  "assets": [
+    {
+      "base": "pmina",
+      "symbol": "MINA",
+      "exponent": "9",
+      "coingecko_id": "mina-protocol",
+      "logo": "https://explorer.pulsarchain.xyz/logos/pulsar.svg"
+    }
+  ]
+}

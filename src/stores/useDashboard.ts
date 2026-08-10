@@ -5,6 +5,8 @@ import { ConfigSource, NetworkType } from '@/types/chaindata';
 import { useBlockchain } from './useBlockchain';
 import { coingeckoUrl } from '@/stores';
 
+const ENABLED_CHAIN_NAME = 'pulsar';
+
 function apiConverter(api: any[]) {
   if (!api) return [];
   const array = typeof api === 'string' ? [api] : api;
@@ -209,7 +211,7 @@ export const useDashboard = defineStore('dashboard', {
         this.networkType === NetworkType.Mainnet
           ? import.meta.glob('../../chains/mainnet/*.json', { eager: true })
           : import.meta.glob('../../chains/testnet/*.json', { eager: true });
-      Object.values<LocalChainConfig>(source).forEach((x: LocalChainConfig) => {
+      Object.values<LocalChainConfig>(source).filter((x) => x.chain_name === ENABLED_CHAIN_NAME).forEach((x: LocalChainConfig) => {
         this.chains[x.chain_name] = convertFromLocal(x);
         if (!this.chains[x.chain_name].networkType) {
           this.chains[x.chain_name].networkType = this.networkType.toString().toLowerCase();
@@ -224,7 +226,7 @@ export const useDashboard = defineStore('dashboard', {
         network === NetworkType.Mainnet
           ? import.meta.glob('../../chains/mainnet/*.json', { eager: true })
           : import.meta.glob('../../chains/testnet/*.json', { eager: true });
-      Object.values<LocalChainConfig>(source).forEach((x: LocalChainConfig) => {
+      Object.values<LocalChainConfig>(source).filter((x) => x.chain_name === ENABLED_CHAIN_NAME).forEach((x: LocalChainConfig) => {
         config[x.chain_name] = convertFromLocal(x);
         if (!config[x.chain_name].networkType) {
           config[x.chain_name].networkType = network.toString().toLowerCase();
