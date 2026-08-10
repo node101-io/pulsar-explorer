@@ -24,7 +24,7 @@
   "coin_type": "118",
   "min_tx_fee": "100",
   "addr_prefix": "pulsar",
-  "logo": "https://explorer.pulsarchain.xyz/logos/pulsar.svg",
+  "logo": "https://explorer.pulsarchain.xyz/logos/pulsar-logo.svg",
   "theme_color": "#161723",
   "features": ["ibc-transfer"],
   "keplr_features": ["ibc-transfer"],
@@ -34,7 +34,7 @@
       "symbol": "pMINA",
       "exponent": "9",
       "coingecko_id": "",
-      "logo": "https://explorer.pulsarchain.xyz/logos/pulsar.svg"
+      "logo": "https://explorer.pulsarchain.xyz/logos/pulsar-logo.svg"
     }
   ]
 }
