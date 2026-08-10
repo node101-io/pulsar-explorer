@@ -1,4 +1,4 @@
-import { useBlockchain } from '@/stores';
+import { ENABLED_CHAIN_NAME, useBlockchain } from '@/stores';
 import { createRouter, createWebHistory } from 'vue-router';
 // @ts-ignore
 import { setupLayouts } from 'virtual:generated-layouts';
@@ -12,6 +12,8 @@ const router = createRouter({
 
 //update current blockchain
 router.beforeEach((to) => {
+  if (to.path === '/') return { path: `/${ENABLED_CHAIN_NAME}`, replace: true };
+
   const { chain } = to.params;
   if (chain) {
     const blockchain = useBlockchain();

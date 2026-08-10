@@ -62,6 +62,9 @@ function isNavLink(nav: VerticalNavItems | any): nav is NavLink {
 function isNavTitle(nav: VerticalNavItems | any): nav is NavSectionTitle {
   return (<NavSectionTitle>nav).heading !== undefined;
 }
+function isHiddenSidebarItem(nav: VerticalNavItems | any) {
+  return ['Ecosystem', 'Favorite', 'All Blockchains'].includes(nav?.heading || nav?.title);
+}
 function selected(route: any, nav: NavLink) {
   const b =
     route.path === nav.to?.path || (route.path.startsWith(nav.to?.path) && nav.title.indexOf('dashboard') === -1);
@@ -90,8 +93,8 @@ const show_ad = computed(() => {
       class="w-64 fixed z-50 left-0 top-0 bottom-0 overflow-auto bg-base-100 border-r border-gray-100 dark:border-gray-700"
       :class="{ block: sidebarShow, 'hidden xl:!block': !sidebarShow }"
     >
-      <div class="flex justify-between mt-1 pl-4 py-4 mb-1">
-        <RouterLink to="/" class="flex items-center">
+      <div class="flex justify-between mt-1 pl-4 py-4 mb-1 xl:!hidden">
+        <RouterLink to="/" class="hidden">
           <img class="w-10 h-10" src="../../assets/logo.svg" />
           <h1 class="flex-1 ml-3 text-2xl font-semibold dark:text-white">Ping.pub</h1>
         </RouterLink>
@@ -102,7 +105,7 @@ const show_ad = computed(() => {
           <Icon icon="mdi-close" class="text-2xl" />
         </div>
       </div>
-      <div v-for="(item, index) of blockchain.computedChainMenu" :key="index" class="px-2">
+      <div v-for="(item, index) of blockchain.computedChainMenu" :key="index" class="px-2 pt-2" :class="{ hidden: isHiddenSidebarItem(item) }">
         <div
           v-if="isNavGroup(item)"
           :tabindex="index"
@@ -238,6 +241,7 @@ const show_ad = computed(() => {
           <Icon icon="mdi:frequently-asked-questions" class="text-xl mr-2" />
           <div class="text-base capitalize flex-1 text-gray-600 dark:text-gray-200">Wallet Helper</div>
         </RouterLink>
+        <div class="hidden">
         <div
           v-if="showDiscord"
           class="px-4 text-sm pt-2 text-gray-400 pb-2 uppercase"
@@ -271,6 +275,7 @@ const show_ad = computed(() => {
           <Icon icon="mdi:frequently-asked-questions" class="text-xl mr-2" />
           <div class="text-base capitalize flex-1 text-gray-600 dark:text-gray-200">FAQ</div>
         </a>
+        </div>
       </div>
     </div>
     <div class="xl:!ml-64 px-3 pt-4">

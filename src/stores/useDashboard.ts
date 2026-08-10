@@ -5,7 +5,7 @@ import { ConfigSource, NetworkType } from '@/types/chaindata';
 import { useBlockchain } from './useBlockchain';
 import { coingeckoUrl } from '@/stores';
 
-const ENABLED_CHAIN_NAME = 'pulsar';
+export const ENABLED_CHAIN_NAME = 'pulsar';
 
 function apiConverter(api: any[]) {
   if (!api) return [];
